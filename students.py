@@ -20,29 +20,15 @@ def add_student(students: dict, name: str, student_id: str) -> dict:
     return students_copy
 
 
-
 def remove_student(students: dict, student_id: str) -> dict:
-    """
-    Remove a student from the students dictionary by their ID.
+    students_copy = students.copy()
 
-    - If the student_id does not exist, print a warning:
-      "Student S999 not found." and return the dictionary unchanged.
+    if student_id not in students_copy.keys():
+        print(f"Student {student_id} not found.")
+    else:
+        students_copy.pop(student_id)
 
-    Args:
-        students (dict): the current students database
-        student_id (str): the ID of the student to remove
-
-    Returns:
-        dict: the updated students dictionary
-
-    Example:
-        >>> db = {"S001": {"name": "Alice", "id": "S001"}}
-        >>> remove_student(db, "S001")
-        >>> db
-        {}
-    """
-    # TODO: implement this function
-    raise NotImplementedError("remove_student is not implemented yet.")
+    return students_copy
 
 
 def find_student(students: dict, name: str) -> list:
