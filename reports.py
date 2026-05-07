@@ -35,12 +35,7 @@ def get_top_students(students: dict, grades: dict, n: int = 3) -> list:
 
     for student in students.values():
         result.append(
-            (
-                student["id"],
-                student["name"],
-                get_average(student["grades"], student["id"])
-            )
-        )
+            (student["id"],student["name"],get_average(student["grades"], student["id"])))
 
     result.sort(key=lambda student: student[2], reverse=True)
 
