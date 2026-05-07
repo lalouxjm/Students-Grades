@@ -4,15 +4,7 @@
 from students import add_student
 
 
-# The grades database is a nested dictionary with this structure:
-# {
-#   "S001": {"Math": 85, "English": 90, "Science": 78},
-#   "S002": {"Math": 60, "English": 55},
-# }
-
-
 def add_grade(grades: dict, student_id: str, subject: str, score: int) -> dict:
-
     """
     Add or update a grade for a student in a given subject.
 
@@ -30,27 +22,17 @@ def add_grade(grades: dict, student_id: str, subject: str, score: int) -> dict:
 
     Returns:
         dict: the updated grades dictionary
-
-    Example:
-        >>> db = {}
-        >>> add_grade(db, "S001", "Math", 85)
-        >>> db
-        {"S001": {"Math": 85}}
     """
-    # TODO: implement this function
     if score < 0 or score > 100:
-        print(f"invalid score: {score}. Score must be between 0 and 100.")
+        print(f"Invalid score: {score}. Score must be between 0 and 100.")
         return grades
 
-    elif grades.get(student_id) is None:
-        name = input("Enter the name of the student")
-        add_student(grades, name, student_id)
+    if student_id not in grades:
+        grades[student_id] = {}
 
-    grades[student_id].update(subject, score)
+    grades[student_id][subject] = score
+
     return grades
-
-
-
 
 def get_average(grades: dict, student_id: str) -> float:
     """
@@ -73,8 +55,22 @@ def get_average(grades: dict, student_id: str) -> float:
         >>> get_average(db, "S999")
         0.0
     """
+    student_grades = grades.get(student_id)
+    if not student_grades:
+        return 0.0
+
+    total = sum(student_grades.values())
+    count = len(student_grades)
+
+    if count == 0:
+        return 0.0
+
+    average = total / count
+    return round(average, 2)
+
+
     # TODO: implement this function
-    # raise NotImplementedError("get_average is not implemented yet.")
+
 
 
 def get_subjects(grades: dict) -> set:
@@ -130,3 +126,12 @@ def get_failing_students(students: dict, grades: dict, threshold: int = 50) -> l
     # raise NotImplementedError("get_failing_students is not implemented yet.")
 
 
+if __name__ == "grades":
+    grades = {
+      "S001": {"Math": 85, "English": 90, "Science": 78},
+      "S002": {"Math": 60, "English": 55},
+    }
+    add_grade(grades, "S002", "Science", 78)
+
+    print(grades)
+    print(get_average(grades, "S001"))
