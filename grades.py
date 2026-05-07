@@ -1,12 +1,7 @@
 # grades.py
 # Developer B — Grade calculations
 # Branch: feature/grades
-
-# The grades database is a nested dictionary with this structure:
-# {
-#   "S001": {"Math": 85, "English": 90, "Science": 78},
-#   "S002": {"Math": 60, "English": 55},
-# }
+from students import add_student
 
 
 def add_grade(grades: dict, student_id: str, subject: str, score: int) -> dict:
@@ -27,16 +22,17 @@ def add_grade(grades: dict, student_id: str, subject: str, score: int) -> dict:
 
     Returns:
         dict: the updated grades dictionary
-
-    Example:
-        >>> db = {}
-        >>> add_grade(db, "S001", "Math", 85)
-        >>> db
-        {"S001": {"Math": 85}}
     """
-    # TODO: implement this function
-    raise NotImplementedError("add_grade is not implemented yet.")
+    if score < 0 or score > 100:
+        print(f"Invalid score: {score}. Score must be between 0 and 100.")
+        return grades
 
+    if student_id not in grades:
+        grades[student_id] = {}
+
+    grades[student_id][subject] = score
+
+    return grades
 
 def get_average(grades: dict, student_id: str) -> float:
     """
@@ -59,8 +55,22 @@ def get_average(grades: dict, student_id: str) -> float:
         >>> get_average(db, "S999")
         0.0
     """
+    student_grades = grades.get(student_id)
+    if not student_grades:
+        return 0.0
+
+    total = sum(student_grades.values())
+    count = len(student_grades)
+
+    if count == 0:
+        return 0.0
+
+    average = total / count
+    return round(average, 2)
+
+
     # TODO: implement this function
-    raise NotImplementedError("get_average is not implemented yet.")
+
 
 
 def get_subjects(grades: dict) -> set:
@@ -85,7 +95,12 @@ def get_subjects(grades: dict) -> set:
         {"Math", "English", "Science"}
     """
     # TODO: implement this function
-    raise NotImplementedError("get_subjects is not implemented yet.")
+    subjets = set()
+    for i in grades:
+        for key in grades.get(i).keys():
+            subjets.add(key)
+
+    return subjets
 
 
 def get_failing_students(students: dict, grades: dict, threshold: int = 50) -> list:
@@ -112,5 +127,33 @@ def get_failing_students(students: dict, grades: dict, threshold: int = 50) -> l
         >>> get_failing_students(students, grades)
         [("S001", "Alice", 40.0)]
     """
-    # TODO: implement this function
-    raise NotImplementedError("get_failing_students is not implemented yet.")
+    failing = []
+
+    for student_id, notes in students.items():
+        average = get_average( grades, student_id)
+        print(average)
+
+        if average < threshold:
+            failing.append((student_id, notes["name"], average))
+
+    failing.sort(key=lambda x: x[2])
+
+    return failing
+
+if __name__ == "grades":
+    grades = dict()
+    add_grade(grades, "S001", "Math", 92)
+    add_grade(grades, "S001", "English", 88)
+    add_grade(grades, "S001", "Science", 95)
+
+    add_grade(grades, "S002", "Math", 42)
+    add_grade(grades, "S002", "English", 48)
+
+
+    print(grades)
+    print(get_average(grades, "S002"))
+    print(get_subjects(grades))
+
+    students = {"S001": {"name": "Alice", "id": "S001"},
+                "S002": {"name": "Bob", "id": "S002"}}
+    print(get_failing_students(students, grades))
