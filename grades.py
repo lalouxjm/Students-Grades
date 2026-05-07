@@ -127,9 +127,18 @@ def get_failing_students(students: dict, grades: dict, threshold: int = 50) -> l
         >>> get_failing_students(students, grades)
         [("S001", "Alice", 40.0)]
     """
-    # TODO: implement this function
-    # raise NotImplementedError("get_failing_students is not implemented yet.")
+    failing = []
 
+    for student_id, notes in students.items():
+        average = get_average( grades, student_id)
+        print(average)
+
+        if average < threshold:
+            failing.append((student_id, notes["name"], average))
+
+    failing.sort(key=lambda x: x[2])
+
+    return failing
 
 if __name__ == "grades":
     grades = dict()
@@ -137,19 +146,14 @@ if __name__ == "grades":
     add_grade(grades, "S001", "English", 88)
     add_grade(grades, "S001", "Science", 95)
 
-    add_grade(grades, "S002", "Math", 55)
+    add_grade(grades, "S002", "Math", 42)
     add_grade(grades, "S002", "English", 48)
 
-    add_grade(grades, "S003", "Math", 70)
-    add_grade(grades, "S003", "Science", 65)
-    add_grade(grades, "S003", "English", 80)
-
-    add_grade(grades, "S004", "Math", 30)
-    add_grade(grades, "S004", "English", 40)
-
-    add_grade(grades, "S005", "Math", 110)
-    add_grade(grades, "S002", "Science", 78)
 
     print(grades)
     print(get_average(grades, "S002"))
     print(get_subjects(grades))
+
+    students = {"S001": {"name": "Alice", "id": "S001"},
+                "S002": {"name": "Bob", "id": "S002"}}
+    print(get_failing_students(students, grades))
