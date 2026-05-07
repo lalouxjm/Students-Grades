@@ -15,8 +15,7 @@ def add_student(students: dict, name: str, student_id: str) -> dict:
     else:
         students[student_id] = {"name": name.title(), "id": student_id}
 
-<<<<<<< feature/students
-=======
+    """
     - If student_id already exists, do NOT overwrite it.
       Print a warning message instead: "Student S001 already exists."
     - Student names should be stored with stripped whitespace and title case.
@@ -36,9 +35,6 @@ def add_student(students: dict, name: str, student_id: str) -> dict:
         >>> db
         {"S001": {"name": "Alice", "id": "S001"}}
     """
->>>>>>> develop
-
-
 def remove_student(students: dict, student_id: str) -> dict:
     if student_id not in students.keys():
         print(f"Student {student_id} not found.")
