@@ -35,7 +35,7 @@ def get_top_students(students: dict, grades: dict, n: int = 3) -> list:
 
     for student in students.values():
         result.append(
-            (student["id"],student["name"],get_average(student["grades"], student["id"])))
+            (student["id"],student["name"],get_average(grades, student["id"])))
 
     result.sort(key=lambda student: student[2], reverse=True)
 
@@ -71,6 +71,68 @@ def get_top_students(students: dict, grades: dict, n: int = 3) -> list:
 
 
 def summarize_class(students: dict, grades: dict) -> tuple:
+
+    def total_count(students: dict) -> int:
+        student_count = 0
+        for i in students:
+            student_count += 1
+        return student_count
+
+    def get_class_average(grades: dict) -> float:
+        total = 0
+        student_count = 0
+
+        for student_grades in grades.values():
+            average = sum(student_grades.values()) / len(student_grades)
+
+            total += average
+            student_count += 1
+
+        return total / student_count
+
+    def get_student_average(student_grades: dict) -> float:
+        return sum(student_grades.values()) / len(student_grades)
+
+    def get_highest_average(students: dict, grades: dict):
+
+        highest_student = None
+        highest_average = -1
+
+        for student_id, student_grades in grades.items():
+
+            average = get_student_average(student_grades)
+
+            if average > highest_average:
+                highest_average = average
+                highest_student = (
+                    student_id,
+                    students[student_id]["name"],
+                    average
+                )
+
+        return highest_student
+
+    def get_lowest_average(students: dict, grades: dict):
+
+        lowest_student = None
+        lowest_average = float("inf")
+
+        for student_id, student_grades in grades.items():
+
+            average = get_student_average(student_grades)
+
+            if average < lowest_average:
+                lowest_average = average
+                lowest_student = (
+                    student_id,
+                    students[student_id]["name"],
+                    average
+                )
+
+        return lowest_student
+
+    return (total_count(students), get_class_average(grades), get_highest_average(grades, grades), get_lowest_average(grades, grades))
+
     """
     Return a summary of the whole class as a single tuple.
 
