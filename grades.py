@@ -95,7 +95,12 @@ def get_subjects(grades: dict) -> set:
         {"Math", "English", "Science"}
     """
     # TODO: implement this function
-    # raise NotImplementedError("get_subjects is not implemented yet.")
+    subjets = set()
+    for i in grades:
+        for key in grades.get(i).keys():
+            subjets.add(key)
+
+    return subjets
 
 
 def get_failing_students(students: dict, grades: dict, threshold: int = 50) -> list:
@@ -127,11 +132,24 @@ def get_failing_students(students: dict, grades: dict, threshold: int = 50) -> l
 
 
 if __name__ == "grades":
-    grades = {
-      "S001": {"Math": 85, "English": 90, "Science": 78},
-      "S002": {"Math": 60, "English": 55},
-    }
+    grades = dict()
+    add_grade(grades, "S001", "Math", 92)
+    add_grade(grades, "S001", "English", 88)
+    add_grade(grades, "S001", "Science", 95)
+
+    add_grade(grades, "S002", "Math", 55)
+    add_grade(grades, "S002", "English", 48)
+
+    add_grade(grades, "S003", "Math", 70)
+    add_grade(grades, "S003", "Science", 65)
+    add_grade(grades, "S003", "English", 80)
+
+    add_grade(grades, "S004", "Math", 30)
+    add_grade(grades, "S004", "English", 40)
+
+    add_grade(grades, "S005", "Math", 110)
     add_grade(grades, "S002", "Science", 78)
 
     print(grades)
-    print(get_average(grades, "S001"))
+    print(get_average(grades, "S002"))
+    print(get_subjects(grades))
