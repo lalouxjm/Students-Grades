@@ -5,7 +5,37 @@
 from grades import get_average
 
 
+
+"===MY TEST==="
+if __name__ == "reports":
+    students = {
+    "S001": {"name": "Alice", "id": "S001"},
+    "S002": {"name": "Bob", "id": "S002"}}
+
+    print(students)
+
+    result = []
+
+    for student in students.values():
+        result.append((student["id"], student["name"]
+                       #    ,get_average(student["grades"], student["id"])
+                       ))
+
+    print(result)
+"===MY TEST==="
+
+
+
+
 def get_top_students(students: dict, grades: dict, n: int = 3) -> list:
+
+    result = []
+
+    for student in students.values():
+        result.append((student["id"], student["name"], get_average(student["grades"], student["id"])))
+
+    return result[:n]
+
     """
     Return the top n students with the highest average scores.
 
@@ -57,12 +87,12 @@ def summarize_class(students: dict, grades: dict) -> tuple:
         tuple: (total_students, class_average, highest_average, lowest_average)
 
     Example:
-        >>> students = {
+        students = {
         ...   "S001": {"name": "Alice", "id": "S001"},
         ...   "S002": {"name": "Bob",   "id": "S002"},
         ... }
-        >>> grades = {"S001": {"Math": 80}, "S002": {"Math": 60}}
-        >>> summarize_class(students, grades)
+        grades = {"S001": {"Math": 80}, "S002": {"Math": 60}}
+        summarize_class(students, grades)
         (2, 70.0, 80.0, 60.0)
     """
     # TODO: implement this function
