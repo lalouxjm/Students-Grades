@@ -1,6 +1,8 @@
 # grades.py
 # Developer B — Grade calculations
 # Branch: feature/grades
+from students import add_student
+
 
 # The grades database is a nested dictionary with this structure:
 # {
@@ -10,6 +12,7 @@
 
 
 def add_grade(grades: dict, student_id: str, subject: str, score: int) -> dict:
+
     """
     Add or update a grade for a student in a given subject.
 
@@ -35,7 +38,18 @@ def add_grade(grades: dict, student_id: str, subject: str, score: int) -> dict:
         {"S001": {"Math": 85}}
     """
     # TODO: implement this function
-    raise NotImplementedError("add_grade is not implemented yet.")
+    if score < 0 or score > 100:
+        print(f"invalid score: {score}. Score must be between 0 and 100.")
+        return grades
+
+    elif grades.get(student_id) is None:
+        name = input("Enter the name of the student")
+        add_student(grades, name, student_id)
+
+    grades[student_id].update(subject, score)
+    return grades
+
+
 
 
 def get_average(grades: dict, student_id: str) -> float:
@@ -60,7 +74,7 @@ def get_average(grades: dict, student_id: str) -> float:
         0.0
     """
     # TODO: implement this function
-    raise NotImplementedError("get_average is not implemented yet.")
+    # raise NotImplementedError("get_average is not implemented yet.")
 
 
 def get_subjects(grades: dict) -> set:
@@ -85,7 +99,7 @@ def get_subjects(grades: dict) -> set:
         {"Math", "English", "Science"}
     """
     # TODO: implement this function
-    raise NotImplementedError("get_subjects is not implemented yet.")
+    # raise NotImplementedError("get_subjects is not implemented yet.")
 
 
 def get_failing_students(students: dict, grades: dict, threshold: int = 50) -> list:
@@ -113,4 +127,6 @@ def get_failing_students(students: dict, grades: dict, threshold: int = 50) -> l
         [("S001", "Alice", 40.0)]
     """
     # TODO: implement this function
-    raise NotImplementedError("get_failing_students is not implemented yet.")
+    # raise NotImplementedError("get_failing_students is not implemented yet.")
+
+
