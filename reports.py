@@ -8,6 +8,7 @@ from grades import get_average
 
 "===MY TEST==="
 if __name__ == "reports":
+    print("===MY TEST==")
     students = {
     "S001": {"name": "Alice", "id": "S001"},
     "S002": {"name": "Bob", "id": "S002"}}
@@ -18,10 +19,11 @@ if __name__ == "reports":
 
     for student in students.values():
         result.append((student["id"], student["name"]
-                       #    ,get_average(student["grades"], student["id"])
+                           ,get_average(student["grades"], student["id"])
                        ))
 
     print(result)
+    print("===END===")
 "===MY TEST==="
 
 
@@ -32,7 +34,15 @@ def get_top_students(students: dict, grades: dict, n: int = 3) -> list:
     result = []
 
     for student in students.values():
-        result.append((student["id"], student["name"], get_average(student["grades"], student["id"])))
+        result.append(
+            (
+                student["id"],
+                student["name"],
+                get_average(student["grades"], student["id"])
+            )
+        )
+
+    result.sort(key=lambda student: student[2], reverse=True)
 
     return result[:n]
 
