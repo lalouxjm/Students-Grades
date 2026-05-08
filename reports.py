@@ -1,32 +1,9 @@
 # reports.py
 # Developer C — Reporting & summaries
 # Branch: feature/reports
+from itertools import count
 
-from grades import get_average
-
-
-
-"===MY TEST==="
-if __name__ == "reports":
-    print("===MY TEST==")
-    students = {
-    "S001": {"name": "Alice", "id": "S001"},
-    "S002": {"name": "Bob", "id": "S002"}}
-
-    print(students)
-
-    result = []
-
-    for student in students.values():
-        result.append((student["id"], student["name"]
-                           ,get_average(student["grades"], student["id"])
-                       ))
-
-    print(result)
-    print("===END===")
-"===MY TEST==="
-
-
+from grades import get_average, get_subjects, students, grades
 
 
 def get_top_students(students: dict, grades: dict, n: int = 3) -> list:
@@ -35,7 +12,7 @@ def get_top_students(students: dict, grades: dict, n: int = 3) -> list:
 
     for student in students.values():
         result.append(
-            (student["id"],student["name"],get_average(grades, student["id"])))
+            (student.get("id"),student.get("name"),get_average(grades, student.get("id"))))
 
     result.sort(key=lambda student: student[2], reverse=True)
 
@@ -72,66 +49,53 @@ def get_top_students(students: dict, grades: dict, n: int = 3) -> list:
 
 def summarize_class(students: dict, grades: dict) -> tuple:
 
-    def total_count(students: dict) -> int:
-        student_count = 0
-        for i in students:
-            student_count += 1
-        return student_count
+    total = 0
+    student_count = 0
 
-    def get_class_average(grades: dict) -> float:
-        total = 0
-        student_count = 0
+    for student_grades in grades.values():
+        average = sum(student_grades.values()) / len(student_grades)
 
-        for student_grades in grades.values():
-            average = sum(student_grades.values()) / len(student_grades)
+        total += average
+        student_count += 1
 
-            total += average
-            student_count += 1
+    class_average = total / student_count
 
-        return total / student_count
 
-    def get_student_average(student_grades: dict) -> float:
-        return sum(student_grades.values()) / len(student_grades)
 
-    def get_highest_average(students: dict, grades: dict):
+    highest_student = None
+    highest_average = -1
 
-        highest_student = None
-        highest_average = -1
+    for student_id, student_grades in grades.items():
 
-        for student_id, student_grades in grades.items():
+        average = get_average(student_grades, student_id)
 
-            average = get_student_average(student_grades)
+        if average > highest_average:
+            highest_average = average
+            highest_student = (
+                student_id,
+                students[student_id]["name"],
+                average
+            )
 
-            if average > highest_average:
-                highest_average = average
-                highest_student = (
-                    student_id,
-                    students[student_id]["name"],
-                    average
-                )
 
-        return highest_student
+    lowest_student = None
+    lowest_average = float("inf")
 
-    def get_lowest_average(students: dict, grades: dict):
+    for student_id, student_grades in grades.items():
 
-        lowest_student = None
-        lowest_average = float("inf")
+        average = get_average(student_grades, student_id)
 
-        for student_id, student_grades in grades.items():
+        if average < lowest_average:
+            lowest_average = average
+            lowest_student = (
+                student_id,
+                students[student_id]["name"],
+                average
+            )
 
-            average = get_student_average(student_grades)
 
-            if average < lowest_average:
-                lowest_average = average
-                lowest_student = (
-                    student_id,
-                    students[student_id]["name"],
-                    average
-                )
 
-        return lowest_student
-
-    return (total_count(students), get_class_average(grades), get_highest_average(grades, grades), get_lowest_average(grades, grades))
+    return len(students), class_average, highest_student, lowest_student
 
     """
     Return a summary of the whole class as a single tuple.
@@ -167,6 +131,20 @@ def summarize_class(students: dict, grades: dict) -> tuple:
 
 
 def export_report(students: dict, grades: dict) -> str:
+
+    print("GRADEBOOK REPORT")
+    print(f"Total students : {summarize_class(students, grades)[0]}")
+    print(f"Class average: {round(summarize_class(students, grades)[1],2)}")
+    print()
+    print("STUDENT DETAILS")
+    #print("students",students)
+    for student in students.items():
+        #print("student",student)
+        id, stud = student
+
+        print(f"{id} | {stud.get('name'):<14} | {"Avg:":<4}  {round(get_average(grades, id),2):>5} | Subjects: {", ".join(get_subjects(grades))}")
+
+
     """
     Generate and return a formatted text report as a single string.
 
@@ -198,4 +176,10 @@ def export_report(students: dict, grades: dict) -> str:
         str: the complete formatted report
     """
     # TODO: implement this function
-    raise NotImplementedError("export_report is not implemented yet.")
+    #raise NotImplementedError("export_report is not implemented yet.")
+
+
+if __name__ == "__main__":
+    print("==my test==")
+    print(summarize_class(students, grades))
+    print(export_report(students, grades))
